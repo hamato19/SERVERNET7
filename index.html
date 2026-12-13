@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خدمات الإنترنت الشاملة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        :root {
+            --bg-outer: #0d041a;
+            --bg-story-top: #260d49;
+            --bg-story-mid: #190733;
+            --bg-story-bot: #110424;
+            --card-bg: rgba(34, 13, 64, 0.94);
+            --gold: #e4b64f;
+            --gold-bright: #fbe29c;
+            --gold-deep: #ad7c1f;
+            --emerald: #10b981;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            letter-spacing: 0 !important;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--bg-outer);
+            color: #ffffff;
+            min-height: 100vh;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* شريط الأدوات العلوي */
+        .controls-bar {
+            width: 100%;
+            max-width: 390px;
+            background: #1c0938;
+            border: 1px solid rgba(228, 182, 79, 0.35);
+            padding: 9px 10px;
+            border-radius: 13px;
+            margin-bottom: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .btn {
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 800;
+            padding: 7px 10px;
+            border-radius: 9px;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            flex: 1 1 45%;
+            transition: 0.2s;
+        }
+
+        .btn-purple {
+            background: #351661;
+            color: #ffffff;
+            border: 1px solid rgba(228, 182, 79, 0.25);
+        }
+
+        .btn-gold {
+            background: linear-gradient(180deg, #f5d17a 0%, #c79129 100%);
+            color: #150729;
+            font-weight: 900;
+            flex: 1 1 100%;
+            font-size: 0.88rem;
+            padding: 9px;
+        }
+
+        /* مساحة الصورة المتناسقة */
+        .story-wrapper {
+            width: 100%;
+            max-width: 390px;
+        }
+
+        #story-canvas {
+            width: 100%;
+            background: linear-gradient(180deg, var(--bg-story-top) 0%, var(--bg-story-mid) 52%, var(--bg-story-bot) 100%);
+            border-radius: 20px;
+            border: 2px solid var(--gold);
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75);
+        }
+
+        /* الإطار الداخلي يلتف حول المحتوى مباشرة دون فراغات */
+        .inner-frame {
+            width: 100%;
+            border: 1.5px solid rgba(228, 182, 79, 0.65);
+            border-radius: 14px;
+            padding: 12px 11px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 8px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* 1. الترويسة والشعار أعلى الحاوية مباشرة */
+        .story-header {
+            text-align: center;
+            margin-bottom: 0;
+        }
+
+        .logo-ring {
+            width: 68px;
+            height: 68px;
+            margin: 0 auto 5px;
+            border-radius: 50%;
+            padding: 2.5px;
+            background: linear-gradient(180deg, var(--gold-bright), var(--gold), var(--gold-deep));
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+        }
+
+        .logo-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #180730;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-inner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .header-banner {
+            background: linear-gradient(90deg, #b88320, #f5d17a, #b88320);
+            color: #160729;
+            font-size: 0.76rem;
+            font-weight: 900;
+            padding: 3px 16px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 6px;
+        }
+
+        .dates-bar {
+            display: flex;
+            justify-content: space-between;
+            background: rgba(15, 4, 30, 0.92);
+            border: 1px solid rgba(228, 182, 79, 0.45);
+            border-radius: 10px;
+            padding: 4px 6px;
+        }
+
+        .date-cell {
+            width: 50%;
+            text-align: center;
+        }
+
+        .date-cell:first-child {
+            border-left: 1px solid rgba(228, 182, 79, 0.3);
+        }
+
+        .date-title {
+            font-size: 0.6rem;
+            color: #cbb7e8;
+            display: block;
+        }
+
+        .date-value {
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: var(--gold-bright);
+        }
+
+        /* 2. الصندوق الرئيسي للمحتوى */
+        .main-panel {
+            background: var(--card-bg);
+            border: 1.5px solid rgba(228, 182, 79, 0.6);
+            border-radius: 13px;
+            padding: 9px 9px;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .panel-block {
+            background: rgba(18, 6, 36, 0.88);
+            border: 1px solid rgba(228, 182, 79, 0.35);
+            border-radius: 10px;
+            padding: 8px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .block-heading {
+            text-align: center;
+            font-size: 0.76rem;
+            font-weight: 800;
+            color: var(--gold-bright);
+        }
+
+        .block-heading.saudi {
+            color: #6ee7b7;
+        }
+
+        .dua-box {
+            font-family: 'Amiri', serif;
+            font-size: 1.04rem;
+            line-height: 1.6;
+            text-align: center;
+            color: #ffffff;
+        }
+
+        .event-list {
+            list-style: none;
+        }
+
+        .event-item {
+            font-size: 0.74rem;
+            line-height: 1.44;
+            color: #f3e8ff;
+            margin-bottom: 3px;
+        }
+
+        .event-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .year-badge {
+            display: inline-block;
+            background: #2c1252;
+            color: var(--gold-bright);
+            border: 1px solid var(--gold);
+            font-size: 0.64rem;
+            font-weight: 800;
+            padding: 0 5px;
+            border-radius: 5px;
+            margin-left: 4px;
+        }
+
+        .year-badge.saudi {
+            background: #064e3b;
+            color: #6ee7b7;
+            border-color: var(--emerald);
+        }
+
+        /* 3. التذييل مرفوع وملاصق لبداية الحاوية من الأسفل */
+        .story-bottom {
+            text-align: center;
+            margin-top: 0;
+        }
+
+        .qr-row {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+
+        .qr-caption {
+            font-size: 0.65rem;
+            color: #e6d8fa;
+            margin-bottom: 3px;
+            font-weight: 700;
+        }
+
+        .qr-frame {
+            background: #ffffff;
+            padding: 3px;
+            border-radius: 7px;
+            border: 1.5px solid var(--gold);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 56px;
+            height: 56px;
+            overflow: hidden;
+        }
+
+        .qr-frame img,
+        .qr-frame canvas {
+            display: block;
+            width: 50px !important;
+            height: 50px !important;
+            object-fit: contain;
+        }
+
+        .contact-bar {
+            background: linear-gradient(90deg, #b88320, #f5d17a, #b88320);
+            color: #160729;
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: 0.76rem;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .phone-ltr {
+            direction: ltr;
+            font-weight: 900;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gold);
+            color: #160729;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        .toast.show { opacity: 1; }
+    </style>
+</head>
+<body>
+
+    <div class="controls-bar">
+        <button class="btn btn-purple" onclick="generateNewDua()">🔄 دعاء آخر</button>
+        <button class="btn btn-purple" onclick="copyDua()">📋 نسخ الدعاء</button>
+        <button class="btn btn-gold" onclick="downloadStoryPNG()">📲 تحميل الصورة (PNG)</button>
+    </div>
+
+    <div class="story-wrapper">
+        <div id="story-canvas">
+            <div class="inner-frame">
+                <!-- الترويسة والشعار أعلى الحاوية مباشرة -->
+                <div class="story-header">
+                    <div class="logo-ring">
+                        <div class="logo-inner">
+                            <img id="brand-logo-img" src="logo-png" alt="شعار خدمات الإنترنت الشاملة" onload="this.style.display='block'; document.getElementById('fallback-svg').style.display='none';" onerror="handleLogoFallback(this)">
+                            <svg id="fallback-svg" width="42" height="42" viewBox="0 0 64 64" fill="none">
+                                <circle cx="32" cy="32" r="28" stroke="#e4b64f" stroke-width="2" stroke-dasharray="4 3"/>
+                                <rect x="18" y="22" width="28" height="20" rx="8" fill="#2d1454" stroke="#fbe29c" stroke-width="2.5"/>
+                                <circle cx="26" cy="32" r="3" fill="#fbe29c"/>
+                                <circle cx="38" cy="32" r="3" fill="#fbe29c"/>
+                                <path d="M32 14V22" stroke="#e4b64f" stroke-width="2.5" stroke-linecap="round"/>
+                                <circle cx="32" cy="12" r="3" fill="#fbe29c"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="header-banner">حلولك الرقمية الكاملة</div>
+
+                    <div class="dates-bar">
+                        <div class="date-cell">
+                            <span class="date-title">التاريخ الهجري</span>
+                            <span class="date-value" id="hijri-date">...</span>
+                        </div>
+                        <div class="date-cell">
+                            <span class="date-title">التاريخ الميلادي</span>
+                            <span class="date-value" id="gregorian-date">...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- الحاوية الرئيسية للمحتوى -->
+                <div class="main-panel">
+                    <div class="panel-block">
+                        <div class="block-heading">✦ إشراقة ودعاء اليوم ✦</div>
+                        <div class="dua-box" id="dua-display"></div>
+                    </div>
+
+                    <div class="panel-block">
+                        <div class="block-heading saudi">🇸🇦 في مثل هذا اليوم • السعودية</div>
+                        <ul class="event-list" id="saudi-events"></ul>
+                    </div>
+
+                    <div class="panel-block">
+                        <div class="block-heading">🕌 في مثل هذا اليوم • التاريخ الإسلامي</div>
+                        <ul class="event-list" id="islamic-events"></ul>
+                    </div>
+                </div>
+
+                <!-- التذييل مرفوع أسفل الحاوية مباشرة -->
+                <div class="story-bottom">
+                    <div class="qr-row">
+                        <div class="qr-caption">امسح الباركود للتواصل الفوري عبر واتساب</div>
+                        <div class="qr-frame" id="qr-code">
+                            <img id="brand-qr-img" src="qr-png" alt="باركود التواصل" onload="this.style.display='block'; document.getElementById('qr-canvas-holder').style.display='none';" onerror="handleQrFallback(this)">
+                            <div id="qr-canvas-holder" style="display:none;"></div>
+                        </div>
+                    </div>
+                    <div class="contact-bar">
+                        <span>للاستفسار والطلب:</span>
+                        <span class="phone-ltr">050 892 8219</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast">تم التنفيذ!</div>
+
+    <script>
+        const duas = [
+            "اللهم إني أسألك علماً نافعاً، ورزقاً طيباً، وعملاً متقبلاً، اللهم احفظ بلادنا وبلاد المسلمين من كل سوء ومكروه.",
+            "اللهم أصلح لي ديني الذي هو عصمة أمري، وأصلح لي دنياي التي فيها معاشي، وأصلح لي آخرتي التي فيها معادي.",
+            "يا حي يا قيوم برحمتك أستغيث، أصلح لي شأني كله ولا تكلني إلى نفسي طرفة عين.",
+            "اللهم آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار، اللهم أدم علينا نعمة الأمن والأمان والاستقرار.",
+            "اللهم إني أعوذ بك من الهم والحزن، والعجز والكسل، والبخل والجبن، وضلع الدين، وغلبة الرجال.",
+            "اللهم اغفر لي ذنبي كله، دقه وجله، وأوله وآخره، وعلانيته وسره، وبارك لنا في أعمارنا وأعمالنا.",
+            "ربنا هب لنا من أزواجنا وذرياتنا قرة أعين واجعلنا للمتقين إماماً، اللهم وفق ولاة أمرنا لما تحب وترضى."
+        ];
+
+        const saudiEventsDB = {
+            "02-22": [{ year: "1727م", text: "تأسيس الدولة السعودية الأولى على يد الإمام محمد بن سعود في الدرعية (يوم التأسيس)." }],
+            "09-23": [{ year: "1932م", text: "إعلان توحيد المملكة العربية السعودية على يد الملك عبدالعزيز آل سعود (اليوم الوطني)." }],
+            "03-11": [{ year: "1937م", text: "اعتماد العلم الوطني للمملكة العربية السعودية بشكله الحالي (يوم العلم)." }],
+            "01-15": [{ year: "1902م", text: "استرداد الملك عبدالعزيز للرياض وبدء مسيرة تأسيس الدولة السعودية الثالثة." }],
+            "03-03": [{ year: "1938م", text: "اكتشاف النفط بكميات تجارية في بئر الدمام رقم 7 (بئر الخير) بالظهران." }],
+            "12-13": [
+                { year: "1925م", text: "دخول الملك عبدالعزيز إلى المدينة المنورة وانضمامها تحت راية التوحيد." },
+                { year: "2015م", text: "مشاركة المرأة السعودية لأول مرة في الانتخابات البلدية ناخبةً ومرشحة." }
+            ]
+        };
+
+        const islamicEventsDB = {
+            "1-1": [{ year: "1هـ", text: "بداية التقويم الهجري المعتمد على هجرة النبي ﷺ من مكة إلى المدينة المنورة." }],
+            "1-10": [{ year: "قبل الهجرة", text: "يوم عاشوراء، اليوم الذي نجّى الله فيه نبيه موسى عليه السلام وقومه من فرعون." }],
+            "3-12": [{ year: "53 ق.هـ", text: "مولد خاتم الأنبياء والمرسلين سيدنا محمد ﷺ في مكة المكرمة (عام الفيل)." }],
+            "9-17": [{ year: "2هـ", text: "وقوع غزوة بدر الكبرى، أول معركة فاصلة في الإسلام وانتصار المسلمين فيها." }],
+            "9-20": [{ year: "8هـ", text: "فتح مكة المكرمة الأعظم على يد رسول الله ﷺ وتطهير الكعبة المشرفة." }],
+            "10-1": [{ year: "2هـ", text: "أول عيد فطر يحتفل به المسلمون في الإسلام بعد فرض صيام شهر رمضان." }],
+            "12-10": [{ year: "10هـ", text: "أداء النبي ﷺ حجة الوداع وإلقاء خطبته التاريخية الجامعة في جبل عرفات." }]
+        };
+
+        // مسار الشعار مع محاولات بديلة ثم الأيقونة الاحتياطية
+        function handleLogoFallback(imgEl) {
+            const attempts = ["logo-png.png", "logo-png.jpg", "logo-png.webp", "logo.png"];
+            const currentAttempt = parseInt(imgEl.dataset.attempt || "0", 10);
+            if (currentAttempt < attempts.length) {
+                imgEl.dataset.attempt = String(currentAttempt + 1);
+                imgEl.src = attempts[currentAttempt];
+            } else {
+                imgEl.style.display = "none";
+                document.getElementById("fallback-svg").style.display = "block";
+            }
+        }
+
+        // مسار الباركود مع محاولات بديلة ثم توليد QR تلقائي
+        function handleQrFallback(imgEl) {
+            const attempts = ["qr-png.png", "qr-png.jpg", "qr-png.webp", "qr.png"];
+            const currentAttempt = parseInt(imgEl.dataset.attempt || "0", 10);
+            if (currentAttempt < attempts.length) {
+                imgEl.dataset.attempt = String(currentAttempt + 1);
+                imgEl.src = attempts[currentAttempt];
+            } else {
+                imgEl.style.display = "none";
+                const holder = document.getElementById("qr-canvas-holder");
+                holder.style.display = "flex";
+                holder.innerHTML = "";
+                new QRCode(holder, {
+                    text: "https://wa.me/966508928219",
+                    width: 50,
+                    height: 50,
+                    colorDark: "#140626",
+                    colorLight: "#ffffff",
+                    correctLevel: QRCode.CorrectLevel.M
+                });
+            }
+        }
+
+        function initApp() {
+            const today = new Date();
+
+            const gFormatter = new Intl.DateTimeFormat('ar-SA', {
+                weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+            });
+            document.getElementById('gregorian-date').textContent = gFormatter.format(today);
+
+            const hFormatter = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', {
+                year: 'numeric', month: 'long', day: 'numeric'
+            });
+            document.getElementById('hijri-date').textContent = hFormatter.format(today);
+
+            const dayOfYear = Math.floor((today - new Date(today.getFullYear(), 0, 0)) / 86400000);
+            document.getElementById('dua-display').textContent = duas[dayOfYear % duas.length];
+
+            const gMonth = String(today.getMonth() + 1).padStart(2, '0');
+            const gDay = String(today.getDate()).padStart(2, '0');
+            renderEvents('saudi-events', saudiEventsDB[`${gMonth}-${gDay}`], "مسيرة متواصلة من البناء والتنمية والتحول الرقمي في المملكة العربية السعودية.", true);
+
+            const hParts = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', {
+                month: 'numeric', day: 'numeric'
+            }).formatToParts(today);
+            const hKey = `${hParts.find(p => p.type === 'month').value}-${hParts.find(p => p.type === 'day').value}`;
+            renderEvents('islamic-events', islamicEventsDB[hKey], "صفحات مشرقة سطّرها المسلمون في العلم والحضارة ونشر قيم الخير والسلام.", false);
+        }
+
+        function renderEvents(elementId, events, fallback, isSaudi) {
+            const list = document.getElementById(elementId);
+            list.innerHTML = "";
+            if (events && events.length > 0) {
+                events.forEach(ev => {
+                    const li = document.createElement('li');
+                    li.className = 'event-item';
+                    li.innerHTML = `<span class="year-badge ${isSaudi ? 'saudi' : ''}">${ev.year}</span> ${ev.text}`;
+                    list.appendChild(li);
+                });
+            } else {
+                const li = document.createElement('li');
+                li.className = 'event-item';
+                li.textContent = fallback;
+                list.appendChild(li);
+            }
+        }
+
+        let lastIdx = -1;
+        function generateNewDua() {
+            let idx;
+            do { idx = Math.floor(Math.random() * duas.length); } while (idx === lastIdx && duas.length > 1);
+            lastIdx = idx;
+            document.getElementById('dua-display').textContent = duas[idx];
+        }
+
+        function copyDua() {
+            const text = document.getElementById('dua-display').textContent;
+            navigator.clipboard.writeText(text).then(() => showToast("تم نسخ الدعاء بنجاح!"));
+        }
+
+        async function downloadStoryPNG() {
+            const storyEl = document.getElementById('story-canvas');
+            showToast("جاري تجهيز الصورة...");
+
+            await document.fonts.ready;
+
+            html2canvas(storyEl, {
+                scale: 3,
+                useCORS: true,
+                allowTaint: true,
+                backgroundColor: "#110424"
+            }).then(canvas => {
+                const dateStr = new Date().toISOString().slice(0, 10);
+                const link = document.createElement('a');
+                link.download = `خدمات-الإنترنت-الشاملة-${dateStr}.png`;
+                link.href = canvas.toDataURL('image/png', 1.0);
+                link.click();
+                showToast("تم تحميل الصورة بنجاح! 📲");
+            }).catch(() => {
+                showToast("حدث خطأ أثناء حفظ الصورة.");
+            });
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 2500);
+        }
+
+        window.onload = initApp;
+    </script>
+</body>
+</html>
