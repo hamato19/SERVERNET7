@@ -358,7 +358,7 @@
                 <div class="story-header">
                     <div class="logo-ring">
                         <div class="logo-inner">
-                            <img id="brand-logo-img" src="logo-png" alt="شعار خدمات الإنترنت الشاملة" onload="this.style.display='block'; document.getElementById('fallback-svg').style.display='none';" onerror="handleLogoFallback(this)">
+                            <img id="brand-logo-img" src="icon-192.png" alt="شعار خدمات الإنترنت الشاملة" onload="this.style.display='block'; document.getElementById('fallback-svg').style.display='none';" onerror="handleLogoFallback(this)">
                             <svg id="fallback-svg" width="42" height="42" viewBox="0 0 64 64" fill="none">
                                 <circle cx="32" cy="32" r="28" stroke="#e4b64f" stroke-width="2" stroke-dasharray="4 3"/>
                                 <rect x="18" y="22" width="28" height="20" rx="8" fill="#2d1454" stroke="#fbe29c" stroke-width="2.5"/>
@@ -407,7 +407,7 @@
                     <div class="qr-row">
                         <div class="qr-caption">امسح الباركود للتواصل الفوري عبر واتساب</div>
                         <div class="qr-frame" id="qr-code">
-                            <img id="brand-qr-img" src="qr-png" alt="باركود التواصل" onload="this.style.display='block'; document.getElementById('qr-canvas-holder').style.display='none';" onerror="handleQrFallback(this)">
+                            <img id="brand-qr-img" src="qr-whatsapp-catalog.png" alt="باركود التواصل" onload="this.style.display='block'; document.getElementById('qr-canvas-holder').style.display='none';" onerror="handleQrFallback(this)">
                             <div id="qr-canvas-holder" style="display:none;"></div>
                         </div>
                     </div>
@@ -455,40 +455,26 @@
             "12-10": [{ year: "10هـ", text: "أداء النبي ﷺ حجة الوداع وإلقاء خطبته التاريخية الجامعة في جبل عرفات." }]
         };
 
-        // مسار الشعار مع محاولات بديلة ثم الأيقونة الاحتياطية
+        // مسار الشعار icon-192.png مع الأيقونة الاحتياطية عند تعذر التحميل
         function handleLogoFallback(imgEl) {
-            const attempts = ["logo-png.png", "logo-png.jpg", "logo-png.webp", "logo.png"];
-            const currentAttempt = parseInt(imgEl.dataset.attempt || "0", 10);
-            if (currentAttempt < attempts.length) {
-                imgEl.dataset.attempt = String(currentAttempt + 1);
-                imgEl.src = attempts[currentAttempt];
-            } else {
-                imgEl.style.display = "none";
-                document.getElementById("fallback-svg").style.display = "block";
-            }
+            imgEl.style.display = "none";
+            document.getElementById("fallback-svg").style.display = "block";
         }
 
-        // مسار الباركود مع محاولات بديلة ثم توليد QR تلقائي
+        // مسار الباركود qr-whatsapp-catalog.png مع توليد QR تلقائي عند تعذر التحميل
         function handleQrFallback(imgEl) {
-            const attempts = ["qr-png.png", "qr-png.jpg", "qr-png.webp", "qr.png"];
-            const currentAttempt = parseInt(imgEl.dataset.attempt || "0", 10);
-            if (currentAttempt < attempts.length) {
-                imgEl.dataset.attempt = String(currentAttempt + 1);
-                imgEl.src = attempts[currentAttempt];
-            } else {
-                imgEl.style.display = "none";
-                const holder = document.getElementById("qr-canvas-holder");
-                holder.style.display = "flex";
-                holder.innerHTML = "";
-                new QRCode(holder, {
-                    text: "https://wa.me/966508928219",
-                    width: 50,
-                    height: 50,
-                    colorDark: "#140626",
-                    colorLight: "#ffffff",
-                    correctLevel: QRCode.CorrectLevel.M
-                });
-            }
+            imgEl.style.display = "none";
+            const holder = document.getElementById("qr-canvas-holder");
+            holder.style.display = "flex";
+            holder.innerHTML = "";
+            new QRCode(holder, {
+                text: "https://wa.me/966508928219",
+                width: 50,
+                height: 50,
+                colorDark: "#140626",
+                colorLight: "#ffffff",
+                correctLevel: QRCode.CorrectLevel.M
+            });
         }
 
         function initApp() {
